@@ -1,4 +1,5 @@
-const R=(k,r)=>`<ruby>${k}<rt>${r}</rt></ruby>`;
+const RO={"きょう":"kyō","す":"su","べんきょう":"benkyō","のど":"nodo","さむ":"samu","しあわ":"shiawa","ま":"ma","にほんご":"nihongo","かあ":"kā","まいにち":"mainichi","みず":"mizu","うみ":"umi","かわ":"kawa","おんせん":"onsen","あま":"ama","い":"i","いしょう":"ishō","ちか":"chika","おく":"oku","むずか":"muzuka","ねが":"nega","の":"no"};
+const R=(k,r)=>`<ruby>${k}<rt>${RO[r]||r}</rt></ruby>`;
 const MO=[
  {en:"JANUARY",ja:"1月",ro:"ichigatsu",img:"m01.jpg",vid:1,side:"r t",lbl:"Sorry I'm late, 2027!",
   p:`${R("遅","おく")}れてきてごめんね`,r:"Okurete kite gomen ne.",e:"“Sorry I'm late!”",
