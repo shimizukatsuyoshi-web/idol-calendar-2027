@@ -33,12 +33,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #hero{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--soft)}
 #hero img{width:100%;height:100%;object-fit:cover;display:block}
 .vid{position:absolute;left:10px;top:9px;background:rgba(42,16,32,.72);color:#fff;font:600 11px Fredoka,sans-serif;padding:3px 9px;border-radius:12px}
-.card{position:absolute;left:10px;bottom:10px;max-width:62%;background:rgba(255,255,255,.93);border-radius:14px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.card.r{left:auto;right:10px}.card.t{bottom:auto;top:10px}
-.lbl{display:inline-block;background:var(--sun);font:600 10px Fredoka,sans-serif;padding:1px 7px;border-radius:8px}
-.card .p{font-size:20px;font-weight:800;color:var(--hot);line-height:1.5}
+.card{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 14px 10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.card .lbl{flex-basis:100%;justify-self:start;width:max-content;margin-bottom:2px}
+.lbl{display:inline-block;max-width:max-content;background:var(--sun);font:600 10px Fredoka,sans-serif;padding:1px 7px;border-radius:8px}
+.card .p{font-size:24px;font-weight:800;color:var(--hot);line-height:1.5}
 .card .r{font:italic 12px Nunito,sans-serif;color:var(--mute)}
-.card .e{font-size:12px;font-weight:700}
+.card .e{font-size:13px;font-weight:700;flex-basis:100%}
 ruby rt{font-size:.45em;font-weight:500;color:var(--mute)}
 #more{font-size:13px;margin:10px 2px 8px;line-height:1.5}
 .tag{background:var(--pink);color:#fff;font:600 10px Fredoka,sans-serif;padding:2px 8px;border-radius:9px;margin-right:4px}
@@ -66,6 +66,12 @@ ruby rt{font-size:.45em;font-weight:500;color:var(--mute)}
 .btn{flex:1;min-width:130px;text-align:center;text-decoration:none;background:var(--pink);color:#fff;font:600 14px Fredoka,sans-serif;padding:11px 10px;border-radius:12px}
 .btn.alt{background:var(--soft);color:var(--hot)}
 details{margin-top:8px;font-size:13px;line-height:1.5}
+.small{font-size:12.5px;margin-top:10px}.small a{color:var(--hot);font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0;margin-top:10px}
+.steps li{counter-increment:s;position:relative;padding:8px 10px 8px 44px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:14px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font:700 14px/24px Fredoka,sans-serif;text-align:center}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 4px;border-radius:6px;background:#eef1f6;border:1px solid #d5dae3;color:#1e6fe8;font:700 13px/1 system-ui;vertical-align:-4px}
+.note{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.45}
 summary{font-weight:800;cursor:pointer}
 details ol{padding-left:20px;margin-top:4px}
 /* day sheet */
@@ -106,6 +112,7 @@ body.locked #gate{display:flex}
 <body>
 <div class="top"><button class="nav" id="prev" aria-label="Previous month">‹</button><div id="mt"></div><button class="nav" id="next" aria-label="Next month">›</button></div>
 <div id="hero"></div>
+<div id="phrase"></div>
 <div id="more"></div>
 <div id="grid"></div>
 <div class="legend"><span class="f">Federal holiday</span><span class="e">Your plan</span><span style="margin-left:auto">Tap a day to add a plan</span></div>
@@ -114,6 +121,7 @@ body.locked #gate{display:flex}
  <h2>Add holidays &amp; phrases to your calendar</h2>
  <p>Put all 2027 U.S. holidays and the Japanese phrase of each month into the calendar app you already use.</p>
  <div class="row"><a class="btn" id="sub-apple" href="holidays-2027.ics">iPhone Calendar</a><a class="btn" id="sub-google" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
+ <p class="small"><a href="sync.html">Step-by-step guide: sync with Google Calendar or iPhone Calendar ›</a></p>
 </div>
 
 <div class="box">
@@ -123,9 +131,10 @@ body.locked #gate{display:flex}
 </div>
 
 <div class="box">
- <h2>Install on your phone</h2>
- <details><summary>iPhone (Safari)</summary><ol><li>Open this page in Safari.</li><li>Tap the Share button (square with an arrow).</li><li>Tap “Add to Home Screen”, then “Add”.</li></ol></details>
- <details><summary>Android (Chrome)</summary><ol><li>Open this page in Chrome.</li><li>Tap the menu (⋮).</li><li>Tap “Install app” or “Add to Home screen”.</li></ol></details>
+ <h2>Download the app</h2>
+ <p>Put the calendar on your Home Screen. It opens like an app and works without internet.</p>
+ <div class="row"><button class="btn" id="dl-ios">Download for iPhone</button><button class="btn" id="dl-and">Download for Android</button></div>
+ <p class="small">Button not working? Download the step-by-step guide:<br><a href="manual-iphone.pdf" target="_blank" rel="noopener">iPhone guide (PDF)</a> · <a href="manual-android.pdf" target="_blank" rel="noopener">Android guide (PDF)</a></p>
 </div>
 <div class="foot">JAPANESE IDOL STUDY · 2027</div>
 
@@ -153,7 +162,8 @@ function render(){
  const M=MO[cur],first=new Date(Y,cur,1).getDay(),days=new Date(Y,cur+1,0).getDate();
  $("#mt").innerHTML=`<b>${M.en}</b><span class="jp">${M.ja}</span><i>${M.ro}</i><span class="yr">${Y}</span>`;
  $("#prev").disabled=cur===0;$("#next").disabled=cur===11;
- $("#hero").innerHTML=`<img src="img/${M.img}" alt="Idol from video No.${M.vid}"><span class="vid">Video No.${M.vid}</span><div class="card${M.side?" "+M.side:""}"><span class="lbl">${M.lbl}</span><div class="p jp">${M.p}</div><div class="r">${M.r}</div><div class="e">${M.e}</div></div>`;
+ $("#hero").innerHTML=`<img src="img/${M.img}" alt="Idol from video No.${M.vid}"><span class="vid">Video No.${M.vid}</span>`;
+ $("#phrase").innerHTML=`<div class="card"><span class="lbl">${M.lbl}</span><div class="p jp">${M.p}</div><div class="r">${M.r}</div><div class="e">${M.e}</div></div>`;
  $("#more").innerHTML=`<span class="tag">One more</span><span class="jp">${M.m}</span> <i>(${M.mr})</i> — ${M.me}`;
  let g=DW.map((d,k)=>`<div class="dw${k?"":" sun"}">${d[0]}<span class="jp">${d[1]}</span></div>`).join("");
  for(let c=0;c<first;c++)g+=`<div class="c x"></div>`;
@@ -221,6 +231,40 @@ $("#impf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j
 // backer code
 if(PASS&&localStorage.getItem("jis-cal-ok")!=="1")document.body.classList.add("locked");
 $("#gf").onsubmit=e=>{e.preventDefault();if($("#gc").value.trim().toUpperCase()===PASS){localStorage.setItem("jis-cal-ok","1");document.body.classList.remove("locked")}else $("#ge").textContent="That code is not right. Please check your email."};
+
+// download (install) buttons
+let installEvt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e});
+window.addEventListener("appinstalled",()=>{installEvt=null});
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const SHARE='<span class="ic"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#1e6fe8" stroke-width="1.6"><path d="M7 10V1M3.5 4.5 7 1l3.5 3.5M4.5 7H2v8h10V7H9.5"/></svg></span>';
+const HELP={
+ ios:`<h3>Download for iPhone</h3><p class="jd">Add the calendar to your Home Screen with Safari.</p><ol class="steps">
+ <li>Open this page in <b>Safari</b>. (Using Chrome on iPhone? Its Share button ${SHARE} in the address bar works too.)</li>
+ <li>Tap the <b>Share</b> button ${SHARE} at the bottom of the screen. On iOS 26, tap <span class="ic">•••</span> first, then <b>Share</b>.</li>
+ <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+ <li>Keep <b>Open as Web App</b> turned on if you see it, then tap <b>Add</b>.</li>
+ <li>Open <b>Idol Calendar</b> from your Home Screen.</li></ol>
+ <p class="note">Can't find “Add to Home Screen”? Tap <b>Edit Actions</b> at the bottom of the Share menu and add it.</p>
+ <div class="row"><a class="btn alt" href="manual-iphone.pdf" target="_blank" rel="noopener">iPhone guide (PDF)</a></div>`,
+ android:`<h3>Download for Android</h3><p class="jd">Add the calendar to your Home screen with Chrome.</p><ol class="steps">
+ <li>Open this page in <b>Chrome</b>.</li>
+ <li>Tap the menu <span class="ic">⋮</span> at the top right.</li>
+ <li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li>
+ <li>Tap <b>Install</b>, then <b>Add</b> if asked.</li>
+ <li>Open <b>Idol Calendar</b> from your Home screen or app list.</li></ol>
+ <p class="note">Samsung Internet: tap the menu <span class="ic">≡</span> › <b>Add page to</b> › <b>Home screen</b>.</p>
+ <div class="row"><a class="btn alt" href="manual-android.pdf" target="_blank" rel="noopener">Android guide (PDF)</a></div>`};
+function openHelp(k){
+ const done=standalone()?'<p class="hol f">The app is already installed on this phone. 🎉</p>':"";
+ $("#sh-body").innerHTML=`<div class="sh-h"><div></div><button class="x-btn" id="close" aria-label="Close">✕</button></div>${done}${HELP[k]}`;
+ document.body.classList.add("open");
+}
+$("#dl-ios").onclick=()=>openHelp("ios");
+$("#dl-and").onclick=async()=>{
+ if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;if(r.outcome!=="accepted")openHelp("android")}
+ else openHelp("android");
+};
 
 render();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");

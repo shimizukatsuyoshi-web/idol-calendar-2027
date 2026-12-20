@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sync guide · Japanese Idol Study 2027 Calendar</title>
+<meta name="theme-color" content="#ff2d75">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d75;--hot:#e0245e;--sun:#ffe45c;--ink:#2a1020;--paper:#fffaf6;--soft:#ffe1ec;--mute:#8a5a6e;--line:#f3cddb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));line-height:1.5}
+a{color:var(--hot);font-weight:800}
+.back{display:inline-block;margin-bottom:10px;text-decoration:none}
+h1{font:700 26px/1.2 Fredoka,sans-serif;color:var(--pink)}
+.lead{font-size:15px;color:var(--mute);margin:6px 0 4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+nav a{background:var(--soft);border-radius:20px;padding:6px 14px;text-decoration:none;font-size:14px}
+h2{font:700 21px Fredoka,sans-serif;margin:26px 0 4px;padding-top:6px;border-top:2px dashed var(--line)}
+h3{font:700 16px Fredoka,sans-serif;margin:16px 0 4px}
+p{font-size:15px;margin:4px 0}
+.tag{display:inline-block;background:var(--sun);font:600 12px Fredoka,sans-serif;padding:1px 8px;border-radius:8px;vertical-align:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin-top:8px}
+.steps li{counter-increment:s;position:relative;padding:9px 12px 9px 46px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font:700 14px/24px Fredoka,sans-serif;text-align:center}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.what li{margin:3px 0 3px 18px;font-size:15px}
+.note{font-size:13.5px;color:var(--mute);margin-top:6px}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 5px;border-radius:6px;background:#eef1f6;border:1px solid #d5dae3;color:#1e6fe8;font:700 13px/1 system-ui;vertical-align:-4px}
+.url{display:flex;gap:8px;margin-top:8px}
+.url input{flex:1;min-width:0;font:13px ui-monospace,Consolas,monospace;border:1.5px solid var(--line);border-radius:10px;padding:9px;background:#fff8fb}
+.url button,.btn{font:600 14px Fredoka,sans-serif;background:var(--pink);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:var(--soft);color:var(--hot)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+dl dt{font-weight:800;margin-top:10px;font-size:15px}
+dl dd{font-size:14.5px;color:#4a3340}
+.foot{text-align:center;font:600 11px Fredoka,sans-serif;color:var(--pink);letter-spacing:2px;margin-top:26px}
+</style>
+</head>
+<body>
+<a class="back" href="./">‹ Back to the calendar</a>
+<h1>Sync with Google Calendar or iPhone Calendar</h1>
+<p class="lead">Add the 2027 U.S. holidays and the Japanese phrase of each month to the calendar app you already use.</p>
+<nav><a href="#iphone">iPhone Calendar</a><a href="#google">Google Calendar</a><a href="#plans">Your own plans</a><a href="#help">Help</a></nav>
+
+<div class="box">
+ <b>What you get</b>
+ <ul class="what">
+  <li>All 2027 U.S. federal holidays, including the “observed” days off</li>
+  <li>Popular days such as Valentine's Day, Mother's Day, Halloween and Black Friday</li>
+  <li>On the 1st of every month: the Japanese phrase of the month, with romaji and meaning</li>
+ </ul>
+ <p class="note">It is a <b>subscribed calendar</b>: you can show or hide it, and you can remove it any time. It does not change your own events.</p>
+ <p style="margin-top:8px"><b>Calendar link</b> (you need it for some steps below):</p>
+ <div class="url"><input id="u" readonly value=""><button id="cp">Copy</button></div>
+</div>
+
+<h2 id="iphone">iPhone Calendar (Apple)</h2>
+<h3><span class="tag">Easy way</span> One tap</h3>
+<ol class="steps">
+ <li>Open the calendar app (or this page) in <b>Safari</b>.</li>
+ <li>Tap <b>iPhone Calendar</b> below (it is also in the app).</li>
+ <li>When asked “Subscribe to calendar?”, tap <b>Subscribe</b>.</li>
+ <li>Pick a color if you like, then tap <b>Done</b> (or <b>Add</b>).</li>
+ <li>Open the <b>Calendar</b> app. You will see “Japanese Idol Study 2027”.</li>
+</ol>
+<div class="row"><a class="btn" id="b-apple" href="holidays-2027.ics">iPhone Calendar</a></div>
+
+<h3><span class="tag">If that didn't work</span> Add it in Settings</h3>
+<ol class="steps">
+ <li>Tap <b>Copy</b> next to the calendar link above.</li>
+ <li>Open <b>Settings</b> › <b>Apps</b> › <b>Calendar</b> › <b>Calendar Accounts</b>.<br><span class="note">iOS 17 or earlier: Settings › Calendar › Accounts.</span></li>
+ <li>Tap <b>Add Account</b> › <b>Other</b> › <b>Add Subscribed Calendar</b>.</li>
+ <li>Paste the link into <b>Server</b>, then tap <b>Next</b>.</li>
+ <li>Tap <b>Save</b>.</li>
+</ol>
+<h3>Show, hide or remove</h3>
+<p><b>Show or hide:</b> in the Calendar app, tap <b>Calendars</b> at the bottom and check or uncheck “Japanese Idol Study 2027”.</p>
+<p><b>Remove:</b> Settings › Apps › Calendar › Calendar Accounts › Subscribed Calendars › tap the calendar › <b>Delete Account</b>.</p>
+<p class="note">Your iPhone checks the calendar for changes on its own. On a Mac with the same Apple Account, it can appear there too (Calendar › File › New Calendar Subscription).</p>
+
+<h2 id="google">Google Calendar (Android, computer)</h2>
+<h3><span class="tag">Easy way</span> One tap</h3>
+<ol class="steps">
+ <li>Tap <b>Google Calendar</b> below (it is also in the app).</li>
+ <li>Google Calendar opens in your browser. Sign in with your Google account if asked.</li>
+ <li>When asked “Add calendar?”, tap <b>Add</b>.</li>
+ <li>On your Android phone, turn on sync (see “Show it on your phone” below).</li>
+</ol>
+<div class="row"><a class="btn" id="b-google" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
+<p class="note">If the Google Calendar app opens and nothing is added, use the computer steps below. The Google Calendar phone app can't add a calendar from a link.</p>
+
+<h3><span class="tag">Sure way</span> On a computer</h3>
+<ol class="steps">
+ <li>Copy the calendar link above (you can email it to yourself).</li>
+ <li>On a computer, go to <b>calendar.google.com</b> and sign in.</li>
+ <li>On the left, next to <b>Other calendars</b>, click <b>+</b> › <b>From URL</b>.</li>
+ <li>Paste the link and click <b>Add calendar</b>.</li>
+</ol>
+<h3>Show it on your phone</h3>
+<ol class="steps">
+ <li>Open the <b>Google Calendar</b> app.</li>
+ <li>Tap the menu <span class="ic">☰</span> › <b>Settings</b>.</li>
+ <li>Tap “Japanese Idol Study 2027” (it may show as a web address).</li>
+ <li>Turn on <b>Sync</b>.</li>
+</ol>
+<p><b>Remove:</b> on calendar.google.com, point to the calendar on the left › <span class="ic">⋮</span> › <b>Settings</b> › <b>Unsubscribe</b>.</p>
+<p class="note">Google updates subscribed calendars every few hours, so a change can take up to a day to show.</p>
+
+<h2 id="plans">Your own plans</h2>
+<p>Plans you add in the app are saved only on your phone. To put one into your calendar app:</p>
+<ol class="steps">
+ <li>In the app, tap the day, then add your plan.</li>
+ <li>Next to the plan, tap <b>Google</b> or <b>iPhone</b>.</li>
+ <li><b>Google:</b> the event opens filled in. Tap <b>Save</b>.<br><b>iPhone:</b> tap <b>Add to Calendar</b> (or open the downloaded file).</li>
+</ol>
+<p class="note">This makes a copy. If you change the plan in the app later, change it in your calendar app too. Use <b>Save backup</b> in the app before you change phones.</p>
+
+<h2 id="help">Help</h2>
+<dl>
+ <dt>Nothing happens when I tap “iPhone Calendar”.</dt>
+ <dd>Open the page in Safari, not inside another app (like Instagram, Facebook or Gmail). Or use “Add it in Settings”.</dd>
+ <dt>Google says “Could not fetch the URL”.</dt>
+ <dd>Wait a minute and try again, and check that the whole link was pasted.</dd>
+ <dt>I see the holidays twice.</dt>
+ <dd>You subscribed twice, or your calendar already shows U.S. holidays. Hide one of them.</dd>
+ <dt>The times look wrong.</dt>
+ <dd>The holidays are all-day events, so they don't depend on your time zone.</dd>
+</dl>
+<div class="foot">JAPANESE IDOL STUDY · 2027</div>
+<script>
+const ICS=new URL("holidays-2027.ics",location.href);
+const web="webcal://"+ICS.host+ICS.pathname;
+document.getElementById("u").value=location.protocol==="https:"?ICS.href:ICS.href;
+if(location.protocol==="https:"){document.getElementById("b-apple").href=web;document.getElementById("b-google").href="https://calendar.google.com/calendar/r?cid="+encodeURIComponent(web)}
+else document.getElementById("b-google").href=ICS.href;
+document.getElementById("cp").onclick=async()=>{const i=document.getElementById("u");try{await navigator.clipboard.writeText(i.value)}catch(e){i.select();document.execCommand("copy")}document.getElementById("cp").textContent="Copied!";setTimeout(()=>document.getElementById("cp").textContent="Copy",1500)};
+</script>
+</body>
+</html>
