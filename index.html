@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japanese Idol Study 2027 Calendar</title>
+<meta name="theme-color" content="#ff2d75">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Idol Calendar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d75;--hot:#e0245e;--sun:#ffe45c;--ink:#2a1020;--paper:#fffaf6;--soft:#ffe1ec;--mute:#8a5a6e;--line:#f3cddb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 12px calc(24px + env(safe-area-inset-bottom))}
+.jp{font-family:"M PLUS Rounded 1c",system-ui,sans-serif}
+i{color:var(--mute)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
+.nav{width:44px;height:44px;border-radius:50%;background:var(--soft);font:700 22px Fredoka,sans-serif;color:var(--hot)}
+.nav:disabled{opacity:.3}
+#mt{text-align:center;line-height:1.1}
+#mt b{display:block;font:700 30px Fredoka,sans-serif;color:var(--pink);letter-spacing:.5px}
+#mt .jp{font-weight:800;font-size:18px;margin-right:6px}
+#mt i{font-size:14px}
+.yr{display:block;font:600 12px Fredoka,sans-serif;color:var(--mute);letter-spacing:2px}
+#hero{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:var(--soft)}
+#hero img{width:100%;height:100%;object-fit:cover;display:block}
+.vid{position:absolute;left:10px;top:9px;background:rgba(42,16,32,.72);color:#fff;font:600 11px Fredoka,sans-serif;padding:3px 9px;border-radius:12px}
+.card{position:absolute;left:10px;bottom:10px;max-width:62%;background:rgba(255,255,255,.93);border-radius:14px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.card.r{left:auto;right:10px}.card.t{bottom:auto;top:10px}
+.lbl{display:inline-block;background:var(--sun);font:600 10px Fredoka,sans-serif;padding:1px 7px;border-radius:8px}
+.card .p{font-size:20px;font-weight:800;color:var(--hot);line-height:1.5}
+.card .r{font:italic 12px Nunito,sans-serif;color:var(--mute)}
+.card .e{font-size:12px;font-weight:700}
+ruby rt{font-size:.45em;font-weight:500;color:var(--mute)}
+#more{font-size:13px;margin:10px 2px 8px;line-height:1.5}
+.tag{background:var(--pink);color:#fff;font:600 10px Fredoka,sans-serif;padding:2px 8px;border-radius:9px;margin-right:4px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dw{text-align:center;font:600 11px Fredoka,sans-serif;color:var(--mute);padding:4px 0}
+.dw .jp{display:block;font-size:12px;color:var(--ink)}
+.dw.sun,.dw.sun .jp{color:var(--hot)}
+.c{min-height:62px;border-radius:10px;background:#fff;border:1px solid var(--line);padding:4px 3px;text-align:left;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.c.x{background:transparent;border:0}
+.c .n{font:600 15px Fredoka,sans-serif}
+.c.sun .n{color:var(--hot)}
+.c.fed{background:#ffe6ef;border-color:#ffb3cc}
+.c.fed .n{color:var(--hot)}
+.c.today{outline:2.5px solid var(--pink);outline-offset:-1px}
+.hn{font-size:8.5px;line-height:1.15;color:var(--mute);font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c.fed .hn{color:var(--hot)}
+.ev{font-size:9px;line-height:1.2;font-weight:800;background:var(--pink);color:#fff;border-radius:4px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:14px;font-size:11px;font-weight:700;color:var(--mute);margin:8px 2px 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:#fff;border:1px solid var(--line)}
+.legend .f::before{background:#ffe6ef;border-color:#ffb3cc}.legend .e::before{background:var(--pink);border-color:var(--pink)}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px}
+.box h2{font:700 17px Fredoka,sans-serif;margin-bottom:4px}
+.box p{font-size:13px;color:var(--mute);line-height:1.45}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{flex:1;min-width:130px;text-align:center;text-decoration:none;background:var(--pink);color:#fff;font:600 14px Fredoka,sans-serif;padding:11px 10px;border-radius:12px}
+.btn.alt{background:var(--soft);color:var(--hot)}
+details{margin-top:8px;font-size:13px;line-height:1.5}
+summary{font-weight:800;cursor:pointer}
+details ol{padding-left:20px;margin-top:4px}
+/* day sheet */
+#back{position:fixed;inset:0;background:rgba(42,16,32,.4);opacity:0;pointer-events:none;transition:.2s}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--paper);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.25s;max-height:85vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+body.open #back{opacity:1;pointer-events:auto}body.open #sheet{transform:none}
+.sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sh-h h3{font:700 19px Fredoka,sans-serif}
+.x-btn{width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:18px;color:var(--hot);flex:none}
+.jd{font-size:14px;margin-top:2px}.jd .jp{font-weight:800}.jd i{font-size:12px}
+.hol{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px}
+.hol.f{background:#ffe6ef;border-color:#ffb3cc;color:var(--hot)}
+.hol small{display:block;font-weight:700;font-size:11px;color:var(--mute)}
+.hol .jp{color:var(--ink)}
+.sec{font:700 14px Fredoka,sans-serif;margin:14px 0 6px}
+.sec i{font:italic 400 12px Nunito,sans-serif}
+.evr{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.evr .tm{font:600 12px Fredoka,sans-serif;color:var(--hot);min-width:52px}
+.evr .tt{flex:1;font-weight:700;font-size:14px;word-break:break-word}
+.evr a,.evr button{font:600 11px Fredoka,sans-serif;color:var(--hot);background:var(--soft);border-radius:8px;padding:5px 7px;text-decoration:none}
+.none{font-size:13px;color:var(--mute)}
+form{display:flex;gap:6px;margin-top:8px}
+input{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;min-width:0}
+#ft{flex:1}#fm{width:112px}
+form .btn{flex:none;min-width:0;padding:10px 14px}
+/* gate */
+#gate{position:fixed;inset:0;background:var(--pink);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+body.locked #gate{display:flex}
+.gate-in{background:#fff;border-radius:22px;padding:22px;max-width:360px;width:100%;text-align:center}
+.gate-in h1{font:700 22px Fredoka,sans-serif;color:var(--pink)}
+.gate-in p{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.gate-in input{width:100%;text-align:center;text-transform:uppercase;letter-spacing:2px}
+.gate-in .btn{display:block;width:100%;margin-top:10px}
+.err{color:var(--hot);font-size:13px;min-height:18px;margin-top:6px}
+.foot{text-align:center;font:600 11px Fredoka,sans-serif;color:var(--pink);letter-spacing:2px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="top"><button class="nav" id="prev" aria-label="Previous month">‹</button><div id="mt"></div><button class="nav" id="next" aria-label="Next month">›</button></div>
+<div id="hero"></div>
+<div id="more"></div>
+<div id="grid"></div>
+<div class="legend"><span class="f">Federal holiday</span><span class="e">Your plan</span><span style="margin-left:auto">Tap a day to add a plan</span></div>
+
+<div class="box">
+ <h2>Add holidays &amp; phrases to your calendar</h2>
+ <p>Put all 2027 U.S. holidays and the Japanese phrase of each month into the calendar app you already use.</p>
+ <div class="row"><a class="btn" id="sub-apple" href="holidays-2027.ics">iPhone Calendar</a><a class="btn" id="sub-google" href="#" target="_blank" rel="noopener">Google Calendar</a></div>
+</div>
+
+<div class="box">
+ <h2>Back up your plans</h2>
+ <p>Your plans are saved only on this phone. Save a backup file before you change phones or clear your browser.</p>
+ <div class="row"><button class="btn alt" id="exp">Save backup</button><button class="btn alt" id="imp">Restore backup</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+</div>
+
+<div class="box">
+ <h2>Install on your phone</h2>
+ <details><summary>iPhone (Safari)</summary><ol><li>Open this page in Safari.</li><li>Tap the Share button (square with an arrow).</li><li>Tap “Add to Home Screen”, then “Add”.</li></ol></details>
+ <details><summary>Android (Chrome)</summary><ol><li>Open this page in Chrome.</li><li>Tap the menu (⋮).</li><li>Tap “Install app” or “Add to Home screen”.</li></ol></details>
+</div>
+<div class="foot">JAPANESE IDOL STUDY · 2027</div>
+
+<div id="back"></div>
+<div id="sheet" role="dialog" aria-modal="true"><div id="sh-body"></div></div>
+
+<div id="gate"><div class="gate-in"><h1>Japanese Idol Study<br>2027 Calendar</h1><p>Thank you for your support! Enter the backer code from your reward email.</p><form id="gf" style="display:block"><input id="gc" autocomplete="off" autocapitalize="characters" placeholder="BACKER CODE"><button class="btn">Open calendar</button></form><div class="err" id="ge"></div></div></div>
+
+<script src="data.js"></script>
+<script>
+// Backer code. Set to "" to turn the code screen off.
+const PASS="IDOL2027";
+const KEY="jis-cal-2027-events";
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const ds=(m,d)=>`${Y}-${pad(m+1)}-${pad(d)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYR=["","tsuitachi","futsuka","mikka","yokka","itsuka","muika","nanoka","youka","kokonoka","tooka","juuichinichi","juuninichi","juusannichi","juuyokka","juugonichi","juurokunichi","juushichinichi","juuhachinichi","juukunichi","hatsuka","nijuuichinichi","nijuuninichi","nijuusannichi","nijuuyokka","nijuugonichi","nijuurokunichi","nijuushichinichi","nijuuhachinichi","nijuukunichi","sanjuunichi","sanjuuichinichi"];
+let EV={};try{EV=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(EV));
+const now=new Date();
+let cur=now.getFullYear()===Y?now.getMonth():now.getFullYear()<Y?0:11,sel=null;
+
+function render(){
+ const M=MO[cur],first=new Date(Y,cur,1).getDay(),days=new Date(Y,cur+1,0).getDate();
+ $("#mt").innerHTML=`<b>${M.en}</b><span class="jp">${M.ja}</span><i>${M.ro}</i><span class="yr">${Y}</span>`;
+ $("#prev").disabled=cur===0;$("#next").disabled=cur===11;
+ $("#hero").innerHTML=`<img src="img/${M.img}" alt="Idol from video No.${M.vid}"><span class="vid">Video No.${M.vid}</span><div class="card${M.side?" "+M.side:""}"><span class="lbl">${M.lbl}</span><div class="p jp">${M.p}</div><div class="r">${M.r}</div><div class="e">${M.e}</div></div>`;
+ $("#more").innerHTML=`<span class="tag">One more</span><span class="jp">${M.m}</span> <i>(${M.mr})</i> — ${M.me}`;
+ let g=DW.map((d,k)=>`<div class="dw${k?"":" sun"}">${d[0]}<span class="jp">${d[1]}</span></div>`).join("");
+ for(let c=0;c<first;c++)g+=`<div class="c x"></div>`;
+ for(let d=1;d<=days;d++){
+  const H=HOL[cur+"-"+d]||[],E=EV[ds(cur,d)]||[],wd=(first+d-1)%7,cls=["c"];
+  if(!wd)cls.push("sun");if(H.some(h=>h.f))cls.push("fed");
+  if(now.getFullYear()===Y&&now.getMonth()===cur&&now.getDate()===d)cls.push("today");
+  const hn=H.length?(H.find(h=>h.f)||H[0]).h:"";
+  g+=`<button class="${cls.join(" ")}" data-d="${d}" aria-label="${MN[cur]} ${d}"><span class="n">${d}</span>${hn?`<span class="hn">${esc(hn)}</span>`:""}${E.map(e=>`<span class="ev">${esc(e.t)}</span>`).slice(0,2).join("")}${E.length>2?`<span class="hn">+${E.length-2} more</span>`:""}</button>`;
+ }
+ $("#grid").innerHTML=g;
+}
+function gcal(key,e){
+ const d=key.replace(/-/g,"");let dates;
+ if(e.time){const [h,m]=e.time.split(":").map(Number),a=new Date(Y,+key.slice(5,7)-1,+key.slice(8),h,m),b=new Date(a.getTime()+36e5),f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;dates=f(a)+"/"+f(b)}
+ else{const n=new Date(Y,+key.slice(5,7)-1,+key.slice(8)+1);dates=d+"/"+`${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`}
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t)+"&dates="+dates;
+}
+function ics(key,e){
+ const d=key.replace(/-/g,"");let s,t;
+ if(e.time){const [h,m]=e.time.split(":");s="DTSTART:"+d+"T"+h+m+"00";t="DURATION:PT1H"}
+ else{const n=new Date(Y,+key.slice(5,7)-1,+key.slice(8)+1);s="DTSTART;VALUE=DATE:"+d;t="DTEND;VALUE=DATE:"+`${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`}
+ const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Japanese Idol Study//Plan//EN","BEGIN:VEVENT","UID:"+e.id+"@japanese-idol-study","DTSTAMP:20270101T000000Z",s,t,"SUMMARY:"+e.t.replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," "),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+ return "data:text/calendar;charset=utf-8,"+encodeURIComponent(body);
+}
+function drawSheet(){
+ const d=sel,dt=new Date(Y,cur,d),wd=dt.getDay(),H=HOL[cur+"-"+d]||[],key=ds(cur,d),E=(EV[key]||[]).slice().sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+ $("#sh-body").innerHTML=`<div class="sh-h"><div><h3>${dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}</h3>
+ <p class="jd"><span class="jp">${cur+1}月${d}日 ${DW[wd][1]}曜日</span> <i>${MO[cur].ro} ${DAYR[d]}, ${DW[wd][2]}youbi</i></p></div><button class="x-btn" id="close" aria-label="Close">✕</button></div>
+ ${H.map(h=>`<div class="hol${h.f?" f":""}">${esc(h.h)}${h.j?` · <span class="jp">${h.j}</span> <i>(${h.jr})</i>`:""}${h.f?"<small>U.S. federal holiday</small>":""}</div>`).join("")}
+ <div class="sec">Plans · <span class="jp">予定</span> <i>(yotei)</i></div>
+ ${E.length?E.map(e=>`<div class="evr"><span class="tm">${e.time||"All day"}</span><span class="tt">${esc(e.t)}</span><a href="${gcal(key,e)}" target="_blank" rel="noopener">Google</a><a href="${ics(key,e)}" download="plan.ics">iPhone</a><button data-del="${e.id}" aria-label="Delete">✕</button></div>`).join(""):`<p class="none">No plans yet.</p>`}
+ <form id="f"><input id="ft" placeholder="Add a plan" maxlength="80" required><input id="fm" type="time" aria-label="Time (optional)"><button class="btn">Add</button></form>`;
+}
+function openDay(d){sel=d;drawSheet();document.body.classList.add("open")}
+function closeDay(){document.body.classList.remove("open")}
+
+$("#prev").onclick=()=>{if(cur>0){cur--;render()}};
+$("#next").onclick=()=>{if(cur<11){cur++;render()}};
+$("#grid").onclick=e=>{const b=e.target.closest("button.c");if(b)openDay(+b.dataset.d)};
+$("#back").onclick=closeDay;
+$("#sheet").addEventListener("click",e=>{
+ if(e.target.closest("#close"))return closeDay();
+ const del=e.target.closest("[data-del]");
+ if(del){const key=ds(cur,sel);EV[key]=(EV[key]||[]).filter(x=>x.id!==del.dataset.del);if(!EV[key].length)delete EV[key];save();drawSheet();render()}
+});
+$("#sheet").addEventListener("submit",e=>{
+ e.preventDefault();const t=$("#ft").value.trim();if(!t)return;
+ const key=ds(cur,sel);(EV[key]=EV[key]||[]).push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,time:$("#fm").value||""});
+ save();drawSheet();render();
+});
+let sx=null;document.addEventListener("touchstart",e=>{sx=document.body.classList.contains("open")?null:e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70){dx<0?$("#next").click():$("#prev").click()}sx=null},{passive:true});
+
+// subscribe links (they work once the app is online at an https address)
+const ICS=new URL("holidays-2027.ics",location.href);
+if(location.protocol==="https:"){$("#sub-apple").href="webcal://"+ICS.host+ICS.pathname;$("#sub-google").href="https://calendar.google.com/calendar/r?cid="+encodeURIComponent("webcal://"+ICS.host+ICS.pathname)}
+else $("#sub-google").href=ICS.href;
+
+// backup
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"jis-cal-2027",events:EV},null,1)],{type:"application/json"}));a.download="idol-calendar-backup.json";a.click()};
+$("#imp").onclick=()=>$("#impf").click();
+$("#impf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());const ev=j.events||j;let n=0;for(const k in ev){if(!/^2027-\d\d-\d\d$/.test(k)||!Array.isArray(ev[k]))continue;const have=new Set((EV[k]||[]).map(x=>x.id));for(const x of ev[k])if(x&&x.t&&!have.has(x.id)){(EV[k]=EV[k]||[]).push({id:String(x.id||Date.now()),t:String(x.t).slice(0,80),time:/^\d\d:\d\d$/.test(x.time)?x.time:""});n++}}save();render();alert(n+" plans restored.")}catch(err){alert("This file could not be read.")}e.target.value=""};
+
+// backer code
+if(PASS&&localStorage.getItem("jis-cal-ok")!=="1")document.body.classList.add("locked");
+$("#gf").onsubmit=e=>{e.preventDefault();if($("#gc").value.trim().toUpperCase()===PASS){localStorage.setItem("jis-cal-ok","1");document.body.classList.remove("locked")}else $("#ge").textContent="That code is not right. Please check your email."};
+
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
