@@ -120,9 +120,10 @@ UID:jis2027-11@japanese-idol-study
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
-SUMMARY:Japanese of the month: 温かい (Atatakai)
-DESCRIPTION:Warm. — Watch video No.47 in the Japanese Idol Study app. One
-  more: 温かいスープ (Atatakai suupu) Warm soup
+SUMMARY:Japanese of the month: 甘い (Amai)
+DESCRIPTION:Sweet. — Watch video No.20 in the Japanese Idol Study app. On
+ e more: このパイ、甘くておいしい！ (Kono pai\, amakute oishii
+ !) This pie is sweet and delicious!
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
